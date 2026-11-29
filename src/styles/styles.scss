@@ -1,0 +1,366 @@
+@use 'tokens';
+@use 'mixins' as *;
+
+// ---------- Fontes locais (SIL OFL), subconjunto latino, pré-carregadas no index.html ----------
+// Arquivos copiados por scripts/copy-fonts.mjs (npm run build → prebuild).
+$latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+  U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+@font-face {
+  font-family: 'Cormorant Garamond Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/cormorant-garamond-latin-normal.woff2') format('woff2-variations');
+  unicode-range: $latin;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/cormorant-garamond-latin-italic.woff2') format('woff2-variations');
+  unicode-range: $latin;
+}
+
+@font-face {
+  font-family: 'Jost Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/jost-latin-normal.woff2') format('woff2-variations');
+  unicode-range: $latin;
+}
+
+// ---------- Reset enxuto ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  background: var(--color-bg);
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+address {
+  font-style: normal;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-heading);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+[data-theme='dark'] :focus-visible {
+  outline-color: var(--color-white);
+}
+
+// Itálico de destaque (rosé) — só em títulos grandes.
+.accent-italic {
+  font-style: italic;
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.container {
+  @include container;
+}
+
+// Seções que recebem foco por âncora não mostram contorno ao receber foco programático.
+section[tabindex='-1']:focus {
+  outline: none;
+}
+
+// ---------- Link "Pular para o conteúdo" ----------
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-heading);
+  color: var(--color-white);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-s) var(--ease-out);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// ---------- SplitText ----------
+.split-line {
+  // a máscara por linha é criada pelo SplitText (mask: 'lines')
+  padding-bottom: 0.06em;
+}
+
+.split-char,
+.split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+// ---------- Brilho de pele (appSkinGlow) ----------
+.skin-glow {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      55% 45% at var(--glow-x, 45%) var(--glow-y, 35%),
+      rgb(246 210 168 / 0.95),
+      rgb(214 150 140 / 0.35) 55%,
+      transparent 75%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0.3;
+  }
+
+  &.is-glowing::after {
+    animation: skin-glow 0.9s var(--ease-out) both;
+  }
+}
+
+@keyframes skin-glow {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+// ---------- Botânica (appDrawSvg) ----------
+.botanical {
+  color: var(--color-gold);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+
+  path,
+  line,
+  circle {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+// ---------- Movimento reduzido / impressão: tudo visível e estático ----------
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  [data-anim],
+  [data-anim] *,
+  .split-char,
+  .split-word,
+  .split-line {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    visibility: visible !important;
+  }
+
+  .no-print,
+  app-whatsapp-fab,
+  app-intro {
+    display: none !important;
+  }
+}
+
+// ---------- Máscaras orgânicas (forma final; existe sem JS) ----------
+.organic[data-shape='a'] {
+  -webkit-clip-path: url(#om-a);
+  clip-path: url(#om-a);
+}
+
+.organic[data-shape='b'] {
+  -webkit-clip-path: url(#om-b);
+  clip-path: url(#om-b);
+}
+
+.organic[data-shape='c'] {
+  -webkit-clip-path: url(#om-c);
+  clip-path: url(#om-c);
+}
+
+// ---------- Menu mobile aberto: trava a rolagem ----------
+html.menu-locked {
+  overflow: hidden;
+}
+
+// ---------- Intro (só com html.intro-pending, definido pelo script inline) ----------
+app-intro .intro {
+  display: none;
+}
+
+html.intro-pending app-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  // Failsafe: se o JS não rodar, a intro some sozinha.
+  animation: intro-failsafe 0.01s linear 3s forwards;
+}
+
+.intro__veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro__logo {
+  position: relative;
+  width: min(240px, 56vw);
+  height: auto;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+// ---------- Lenis (smooth scroll no desktop) ----------
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

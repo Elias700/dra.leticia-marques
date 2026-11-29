@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia da paleta — Drª. Letícia Marques</title>
+<!-- Somente para esta prévia. No site, as fontes serão servidas localmente (licença OFL). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #F2E6D8;
+    --color-surface: #D5BDA5;
+    --color-accent: #985B58;
+    --color-heading: #494831;
+    --color-gold: #B49A61;
+    --color-text: #61483D;
+    --color-white: #FFFFFF;
+    --color-accent-text: #874E4B; /* proposto: rosé escurecido só para links pequenos (5.3:1 no off-white) */
+
+    --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-sans: 'Jost', system-ui, sans-serif;
+    --ease-out: cubic-bezier(.25, 1, .5, 1);
+    --ease-in-out: cubic-bezier(.75, 0, .25, 1);
+    --gutter: clamp(1rem, 4vw, 3.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: 400 1.0625rem/1.65 var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-serif); color: var(--color-heading); font-weight: 500; margin: 0; }
+  em.rose { color: var(--color-accent); font-style: italic; }
+  a { color: inherit; }
+  .wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+
+  /* Faixa de legenda da prévia */
+  .note {
+    font-size: .875rem; background: var(--color-white); border-bottom: 1px solid rgba(180,154,97,.45);
+    padding: .75rem var(--gutter); color: var(--color-text);
+  }
+  .note strong { color: var(--color-heading); }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    --h: 52px;
+    display: inline-flex; align-items: center; gap: .6rem;
+    min-height: var(--h); padding: 0 1.6rem; border-radius: 999px;
+    font: 500 1rem/1 var(--font-sans); letter-spacing: .01em; text-decoration: none;
+    position: relative; overflow: hidden; isolation: isolate; cursor: pointer; border: 0;
+    transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn--primary { background: var(--color-accent); color: var(--color-white); }
+  .btn--primary::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-heading);
+    clip-path: circle(0% at 50% 120%); transition: clip-path .6s var(--ease-out);
+  }
+  .btn--primary:hover::before, .btn--primary:focus-visible::before { clip-path: circle(140% at 50% 120%); }
+  .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(73,72,49,.7); }
+  .btn--ghost { background: transparent; color: var(--color-heading); box-shadow: inset 0 0 0 1px var(--color-gold); }
+  .btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--color-heading); }
+  .btn--on-dark { background: var(--color-accent); color: var(--color-white); }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid var(--color-heading); outline-offset: 3px; }
+  .on-olive .btn:focus-visible { outline-color: var(--color-white); }
+  .link {
+    color: var(--color-heading); font-weight: 500; text-decoration: none;
+    background: linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px; min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .link--small { color: var(--color-accent-text); font-size: .9375rem; background-image: linear-gradient(var(--color-accent-text), var(--color-accent-text)); }
+
+  /* ---------- 1. Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; align-items: end;
+    padding-block: clamp(5.5rem, 10vh, 7rem) calc(clamp(5rem, 9vh, 6.5rem) + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(60% 55% at 78% 45%, rgba(180,154,97,.32), transparent 70%),
+      radial-gradient(40% 40% at 70% 70%, rgba(152,91,88,.16), transparent 70%),
+      var(--color-bg);
+  }
+  .hero__grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; position: relative; z-index: 1; }
+  .hero__top {
+    position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem var(--gutter); z-index: 2;
+  }
+  .hero__top img { height: 46px; width: auto; }
+  .hero__nav { display: none; gap: 2rem; font-size: .9375rem; color: var(--color-heading); }
+  .signature {
+    font-family: var(--font-serif); color: var(--color-heading); margin: 0;
+    font-size: clamp(2.75rem, 8vw, 7rem); line-height: .95; letter-spacing: -.01em; font-weight: 500;
+  }
+  .signature span { display: block; }
+  .hero h1 {
+    font-family: var(--font-sans); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 500;
+    color: var(--color-heading); margin-top: 1.1rem; letter-spacing: .01em;
+  }
+  .hero__crm { font-size: .9375rem; margin: .35rem 0 1.6rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+  .hero__photo {
+    position: absolute; z-index: 0; right: -14vw; bottom: 0; width: min(92vw, 560px); aspect-ratio: 1184 / 1328;
+    opacity: .9;
+  }
+  .organic {
+    position: relative; width: 100%; height: 100%;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'><path d='M50 2C74 2 96 18 97 47c1 22-6 38-4 65H6C9 86 1 70 3 47 5 18 26 2 50 2Z'/></svg>") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'><path d='M50 2C74 2 96 18 97 47c1 22-6 38-4 65H6C9 86 1 70 3 47 5 18 26 2 50 2Z'/></svg>") center / 100% 100% no-repeat;
+    background: radial-gradient(70% 60% at 50% 40%, #FBF3EA, #E9D3BC 70%, #D5BDA5);
+    animation: reveal 1.1s var(--ease-in-out) both;
+  }
+  .organic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; animation: zoom 1.4s var(--ease-out) both; }
+  .glow::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(55% 45% at 45% 35%, rgba(244,205,160,.9), rgba(214,150,140,.35) 55%, transparent 75%);
+    mix-blend-mode: soft-light; opacity: .35; animation: glow 1.6s .4s ease-out both;
+  }
+  .hero__branch { position: absolute; left: var(--gutter); top: 22%; width: 120px; opacity: .8; }
+  @keyframes reveal { from { -webkit-mask-size: 0% 0%; mask-size: 0% 0%; } to { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; } }
+  @keyframes zoom { from { transform: scale(1.12); } to { transform: none; } }
+  @keyframes glow { 0% { opacity: 0; } 45% { opacity: .75; } 100% { opacity: .35; } }
+
+  @media (min-width: 768px) {
+    .hero { align-items: center; }
+    .hero__grid { grid-template-columns: 1.1fr .9fr; }
+    .hero__photo { position: relative; right: auto; grid-column: 2; grid-row: 1; width: 100%; max-width: 560px; justify-self: end; opacity: 1; }
+    .hero__nav { display: flex; }
+  }
+  @media (max-width: 767px) {
+    .hero__copy { position: relative; z-index: 1; }
+    /* Foto no alto, texto embaixo sobre o off-white: o itálico rosé nunca fica sobre a foto */
+    .hero__grid { position: static; }
+    .hero__photo { top: 72px; bottom: auto; right: -6vw; width: 74vw; aspect-ratio: auto; height: 46svh; }
+    .hero__photo::after {
+      content: ''; position: absolute; inset: auto 0 0 0; height: 50%;
+      background: linear-gradient(to bottom, rgba(242,230,216,0), var(--color-bg) 88%);
+    }
+    .signature { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+    .hero__crm { margin-bottom: 1.1rem; }
+    .hero__top .btn { display: none; }
+    .hero__branch { display: none; }
+  }
+  @media (max-width: 767px) and (max-height: 700px) {
+    .hero { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+    .hero__photo { height: 42svh; top: 64px; }
+    .signature { font-size: 2.35rem; }
+    .hero h1 { margin-top: .6rem; }
+  }
+  /* Só para gerar prints da prévia com altura de tela realista */
+  .shot .hero { min-height: 900px; }
+
+  /* ---------- 2. Seção oliva ---------- */
+  .on-olive {
+    position: relative; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(45% 60% at 85% 20%, rgba(180,154,97,.22), transparent 70%),
+      radial-gradient(40% 50% at 10% 90%, rgba(152,91,88,.18), transparent 70%),
+      var(--color-heading);
+    color: var(--color-white);
+    padding-block: clamp(5rem, 12vw, 10rem);
+  }
+  .on-olive::before { /* grão sutil */
+    content: ''; position: absolute; inset: 0; z-index: -1; opacity: .12; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .manifesto { display: grid; gap: 2.5rem; align-items: center; }
+  .manifesto p {
+    font-family: var(--font-serif); font-size: clamp(1.75rem, 4vw, 3.4rem); line-height: 1.18; margin: 0; max-width: 22ch;
+  }
+  .manifesto p .dim { color: rgba(255,255,255,.38); }
+  .manifesto p .gold { color: var(--color-gold); font-style: italic; } /* dourado só em texto grande sobre oliva (3.4:1) */
+  .manifesto svg { width: min(100%, 220px); justify-self: center; }
+  .on-olive .small { font-size: 1rem; color: rgba(255,255,255,.86); max-width: 46ch; margin-top: 2rem; }
+  @media (min-width: 900px) { .manifesto { grid-template-columns: 1fr auto; } }
+
+  /* ---------- 3. Cards ---------- */
+  .cards { padding-block: clamp(4rem, 9vw, 8rem); background: var(--color-white); }
+  .cards h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; margin-bottom: 2.5rem; }
+  .cards__row { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .card {
+    background: var(--color-bg); border: 1px solid rgba(180,154,97,.5); border-radius: 28px 28px 120px 28px;
+    padding: 2rem 1.75rem 2.25rem; display: flex; flex-direction: column; gap: .6rem;
+    transition: transform .45s var(--ease-out), border-color .45s, box-shadow .45s var(--ease-out);
+  }
+  .card:hover { transform: translateY(-6px); border-color: var(--color-gold); box-shadow: 0 22px 40px -30px rgba(73,72,49,.55); }
+  .card--surface { background: var(--color-surface); }
+  .card__district { font-family: var(--font-serif); font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; color: var(--color-heading); }
+  .card__clinic { font-weight: 500; color: var(--color-heading); }
+  .card__ico { width: 28px; height: 28px; color: var(--color-gold); }
+  .card address { font-style: normal; }
+  .card .actions { margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+
+  /* ---------- 4. Botões e paleta ---------- */
+  .kit { padding-block: clamp(4rem, 8vw, 7rem); }
+  .kit h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 2rem; }
+  .kit__row { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-bottom: 3rem; }
+  .swatches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+  .sw { border-radius: 18px; overflow: hidden; background: var(--color-white); border: 1px solid rgba(97,72,61,.15); font-size: .875rem; }
+  .sw__chip { height: 92px; display: flex; align-items: end; padding: .6rem .8rem; font-weight: 500; }
+  .sw__body { padding: .7rem .8rem .9rem; line-height: 1.45; }
+  .sw__body code { font-size: .8125rem; color: var(--color-heading); }
+  .ok { color: #2F5D34; } .no { color: #8A2F2B; }
+  .rules { margin-top: 2.5rem; max-width: 70ch; }
+  .rules li { margin-bottom: .4rem; }
+
+  .fab {
+    position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 10;
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--color-accent); color: var(--color-white); box-shadow: 0 8px 18px -8px rgba(73,72,49,.6);
+    transition: transform .3s var(--ease-out);
+  }
+  .fab:hover { transform: translateY(-3px); }
+  .fab svg { width: 28px; height: 28px; }
+  @media (min-width: 992px) { .fab { width: 60px; height: 60px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<script>
+  if (location.hash === '#shot') document.body.classList.add('shot');
+  if (location.hash === '#mobile') document.documentElement.style.setProperty('--hide-note', '1'), document.addEventListener('DOMContentLoaded', () => document.querySelector('.note').remove());
+</script>
+
+<p class="note"><strong>Prévia da paleta (Fase 0).</strong> Mini-mockup estático, fora do bundle do Angular. As animações finais (máscara orgânica, brilho, reveal por letra, scroll horizontal) serão feitas com GSAP; aqui há apenas uma amostra em CSS. Textos provisórios, sujeitos à revisão da Drª.</p>
+
+<!-- 1. HERO -->
+<section class="hero" aria-label="Prévia do hero">
+  <div class="hero__top">
+    <img src="../public/Logo%20Elegante%20Dra.%20Let%C3%ADcia%20Marques.png" alt="Drª. Letícia Marques" width="92" height="46">
+    <nav class="hero__nav" aria-label="Prévia do menu"><span>Facial</span><span>Corporal</span><span>Capilar</span><span>Sobre</span><span>Onde atendo</span></nav>
+    <a class="btn btn--primary" href="#" style="--h:44px;padding-inline:1.1rem;font-size:.9375rem">Agendar consulta</a>
+  </div>
+
+  <svg class="hero__branch" viewBox="0 0 120 220" fill="none" stroke="#B49A61" stroke-width="1" aria-hidden="true">
+    <path d="M60 218C58 170 64 120 60 70 57 40 62 20 66 2"/>
+    <path d="M60 170c-18-6-30-20-34-38 16 4 30 16 34 38Z"/><path d="M61 140c16-8 28-22 30-40-16 6-28 20-30 40Z"/>
+    <path d="M59 105c-15-5-25-17-28-32 14 3 25 14 28 32Z"/><path d="M61 78c12-6 21-17 23-31-12 5-21 15-23 31Z"/>
+  </svg>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="signature" aria-hidden="false"><span>Saúde da pele,</span><span>beleza e</span><span><em class="rose">naturalidade.</em></span></p>
+      <h1>Saúde da pele e estética médica em Fortaleza</h1>
+      <p class="hero__crm">Drª. Letícia Marques — Médica — CRM-CE 26541</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
+          Agendar consulta
+        </a>
+        <a class="link" href="#">Conheça os tratamentos</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <div class="organic glow">
+        <img src="../public/Retrato%20Recortado%20com%20Eleg%C3%A2ncia%20em%20Borgonha.png" alt="Drª. Letícia Marques" width="1184" height="1328">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SEÇÃO OLIVA -->
+<section class="on-olive" aria-label="Prévia do manifesto">
+  <div class="wrap manifesto">
+    <div>
+      <p><span>Pele saudável vem primeiro.</span> <span class="dim">A beleza aparece como consequência de um cuidado que respeita a sua</span> <span class="gold">naturalidade</span><span class="dim">.</span></p>
+      <p class="small" style="font-family:var(--font-sans)">Texto do corpo em branco sobre oliva (9.3:1). As palavras "apagadas" representam o efeito de acender no scroll.</p>
+    </div>
+    <svg viewBox="0 0 220 360" fill="none" stroke="#B49A61" stroke-width="1.1" aria-hidden="true">
+      <path d="M110 358C104 280 122 200 108 120 100 74 112 34 124 2"/>
+      <path d="M108 300c-34-8-58-34-64-68 30 6 56 30 64 68Z"/><path d="M110 250c30-12 52-38 56-72-30 10-52 36-56 72Z"/>
+      <path d="M106 196c-28-8-48-30-52-58 26 6 46 26 52 58Z"/><path d="M110 150c24-10 40-30 44-56-24 8-40 28-44 56Z"/>
+      <path d="M112 100c-18-6-30-20-32-38 16 4 28 18 32 38Z"/><circle cx="124" cy="6" r="3" fill="#B49A61" stroke="none"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3. CARDS -->
+<section class="cards" aria-label="Prévia dos cards">
+  <div class="wrap">
+    <h2>Onde <em class="rose">atendo</em></h2>
+    <div class="cards__row">
+      <article class="card">
+        <svg class="card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3 class="card__district">Fátima</h3>
+        <p class="card__clinic">Marv Clinic</p>
+        <address>Rua Martinho Rodrigues, 129<br>Fortaleza – CE</address>
+        <div class="actions"><a class="btn btn--primary" href="#" style="--h:46px">WhatsApp</a><a class="link link--small" href="#">Como chegar</a></div>
+      </article>
+      <article class="card">
+        <svg class="card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3 class="card__district">Aldeota</h3>
+        <p class="card__clinic">Clínica Posturale</p>
+        <address>Avenida Santos Dumont, 3131 — Torre Del Paseo, 11º andar, sala 1121<br>Fortaleza – CE</address>
+        <div class="actions"><a class="btn btn--primary" href="#" style="--h:46px">WhatsApp</a><a class="link link--small" href="#">Como chegar</a></div>
+      </article>
+      <article class="card card--surface">
+        <svg class="card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3 class="card__district">Dionísio Torres</h3>
+        <p class="card__clinic">Via Clinic</p>
+        <address>Rua Visconde de Mauá, 2600<br>Fortaleza – CE</address>
+        <div class="actions"><a class="btn btn--primary" href="#" style="--h:46px">WhatsApp</a><a class="link" href="#">Como chegar</a></div>
+      </article>
+    </div>
+    <p style="margin-top:1.25rem;font-size:.9375rem">O terceiro card está no bege <code>#D5BDA5</code>: nele o link pequeno usa oliva, porque o rosé escurecido fica abaixo do mínimo sobre bege (3.6:1).</p>
+  </div>
+</section>
+
+<!-- 4. BOTÕES + PALETA -->
+<section class="kit" aria-label="Botões e paleta">
+  <div class="wrap">
+    <h2>Botões e <em class="rose">paleta</em></h2>
+    <div class="kit__row">
+      <a class="btn btn--primary" href="#">Agendar consulta</a>
+      <a class="btn btn--ghost" href="#">Conheça os tratamentos</a>
+      <a class="link" href="#">Link em oliva</a>
+      <a class="link link--small" href="#">Link pequeno (rosé escurecido)</a>
+    </div>
+
+    <div class="swatches">
+      <div class="sw"><div class="sw__chip" style="background:#F2E6D8;color:#494831">Off-white</div><div class="sw__body"><code>--color-bg #F2E6D8</code><br>Fundo principal</div></div>
+      <div class="sw"><div class="sw__chip" style="background:#D5BDA5;color:#494831">Bege</div><div class="sw__body"><code>--color-surface #D5BDA5</code><br>Cards e faixas com foto</div></div>
+      <div class="sw"><div class="sw__chip" style="background:#985B58;color:#fff">Rosé</div><div class="sw__body"><code>--color-accent #985B58</code><br><span class="ok">Branco sobre rosé 5.3:1 ✓</span><br><span class="no">Texto pequeno no off-white 4.3:1 ✗</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#494831;color:#fff">Oliva</div><div class="sw__body"><code>--color-heading #494831</code><br><span class="ok">No off-white 7.6:1 ✓</span><br><span class="ok">Branco sobre oliva 9.3:1 ✓</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#B49A61;color:#494831">Dourado</div><div class="sw__body"><code>--color-gold #B49A61</code><br><span class="no">Texto no claro 2.2:1 ✗</span><br>Só ícones, linhas e bordas</div></div>
+      <div class="sw"><div class="sw__chip" style="background:#61483D;color:#fff">Marrom</div><div class="sw__body"><code>--color-text #61483D</code><br><span class="ok">No off-white 6.8:1 ✓</span><br><span class="ok">No bege 4.7:1 ✓</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#FFFFFF;color:#494831;border-bottom:1px solid #eee">Branco</div><div class="sw__body"><code>--color-white #FFFFFF</code><br>Respiro e texto sobre oliva</div></div>
+      <div class="sw"><div class="sw__chip" style="background:#874E4B;color:#fff">Rosé texto*</div><div class="sw__body"><code>--color-accent-text #874E4B</code><br><span class="ok">No off-white 5.3:1 ✓</span><br>*proposto, só links pequenos</div></div>
+    </div>
+
+    <ul class="rules">
+      <li>Ritmo previsto: off-white (hero) → <strong>oliva</strong> (manifesto) → <strong>oliva</strong> (áreas, scroll horizontal) → branco (tratamentos) → bege (marquee) → off-white (sobre) → branco (consulta) → off-white (onde atendo) → branco (FAQ) → <strong>oliva</strong> (CTA final) → off-white (rodapé).</li>
+      <li>Rosé em texto só em itálicos grandes dos títulos (≥ 24px). Nunca rosé em texto sobre o bege (2.9:1).</li>
+      <li>Dourado em texto só em tamanho grande sobre oliva (3.4:1), como no manifesto.</li>
+    </ul>
+  </div>
+</section>
+
+<a class="fab" href="#" aria-label="Agendar consulta pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.030c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.930-4.66-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.930 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
+</a>
+</body>
+</html>

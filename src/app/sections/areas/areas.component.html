@@ -1,0 +1,65 @@
+<section
+  id="areas"
+  class="areas"
+  aria-labelledby="areas-title"
+  appHorizontalScroll
+  [panels]="areas.length"
+  #h="appHorizontalScroll"
+>
+  <h2 id="areas-title" class="visually-hidden">Áreas de atuação: Facial, Corporal e Capilar</h2>
+
+  <div class="areas__hud" aria-hidden="true">
+    <span class="areas__count">{{ pad(h.index() + 1) }} <span class="areas__total">/ {{ pad(areas.length) }}</span></span>
+    <span class="areas__bar"><span class="areas__bar-fill"></span></span>
+  </div>
+
+  <div class="areas__track" data-h-track>
+    @for (area of areas; track area.id; let i = $index) {
+      <article [id]="area.id" [class]="'panel panel--' + area.id + (area.id === 'capilar' ? ' on-dark' : '')" [attr.aria-labelledby]="area.id + '-title'">
+        <div class="panel__inner">
+          <header class="panel__head">
+            <span class="panel__index" aria-hidden="true">{{ area.index }}</span>
+            <h3 [id]="area.id + '-title'" class="panel__name" appSplitText="chars">{{ area.name }}</h3>
+            <p class="panel__tagline">{{ area.tagline }}</p>
+          </header>
+
+          <div class="panel__visual">
+            @if (area.image) {
+              <div class="panel__photo" appOrganicMask="b" [maskOriginY]="0.5" appSkinGlow glowX="40%" glowY="30%">
+                <img
+                  [ngSrc]="area.image"
+                  width="860"
+                  height="900"
+                  sizes="(min-width: 992px) 36vw, 86vw"
+                  [alt]="area.imageAlt"
+                />
+              </div>
+            } @else {
+              <div class="panel__art" appOrganicMask="c" [maskOriginY]="0.5">
+                <app-botanical [variant]="area.art" />
+              </div>
+            }
+          </div>
+
+          <div class="panel__body" appReveal="children">
+            <!-- TODO: revisão da Drª. (descrição geral da área) -->
+            <p class="panel__desc">{{ area.description }}</p>
+            @if (area.visible.length) {
+              <ul class="panel__list" role="list" [attr.aria-label]="'Tratamentos da área ' + area.name">
+                @for (t of area.visible; track t.id) {
+                  <li>{{ t.name }}</li>
+                }
+              </ul>
+            }
+            <app-whatsapp-button
+              [context]="area.context"
+              [label]="'Agendar consulta'"
+              [srContext]="'para a área ' + area.name"
+              [cta]="area.id"
+            />
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

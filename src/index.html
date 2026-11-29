@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>DraLeticiaMarques</title>
+  <title>Drª. Letícia Marques | Saúde da Pele em Fortaleza</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#494831">
+  <link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-32.png?v=1" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/site.webmanifest?v=1">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Intro 1× por sessão (sem prefers-reduced-motion). Sem JS, a intro nunca aparece. */
+    try {
+      if (!sessionStorage.getItem('dlm-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-pending');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <app-root></app-root>

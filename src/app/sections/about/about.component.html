@@ -1,0 +1,59 @@
+<section id="sobre" class="about" aria-labelledby="about-title">
+  <div class="about__grid container">
+    <h2 id="about-title" class="about__title" appSplitText="lines">
+      Vem conhecer quem vai cuidar da sua <span class="accent-italic">pele</span> e da sua
+      <span class="accent-italic">autoestima.</span>
+    </h2>
+
+    <figure class="about__media">
+      <app-botanical class="about__frame" variant="corner" />
+      <div class="about__photo-wrap" [appParallax]="6" [parallaxScale]="1.08">
+        <div class="about__photo" appOrganicMask="c" [maskOriginX]="0.55" [maskOriginY]="0.45" appSkinGlow glowX="55%" glowY="30%">
+          <img
+            ngSrc="dra-consulta"
+            width="1142"
+            height="760"
+            sizes="(min-width: 992px) 40vw, 92vw"
+            alt="Drª. Letícia Marques de jaleco, com olhar atento e concentrado"
+          />
+        </div>
+      </div>
+      <figcaption class="about__caption">{{ idLine }}</figcaption>
+    </figure>
+
+    <div class="about__copy" appReveal="children">
+      <!-- TODO: revisão da Drª. (texto em 1ª pessoa) -->
+      <p class="about__lead">
+        Sou a {{ doctor.name }}, médica, e acredito que cuidar da pele é também cuidar de como você se sente.
+      </p>
+      <p>
+        Meu trabalho em saúde da pele e estética médica começa pela escuta: entender a sua história, as suas
+        expectativas e o que faz sentido para você. A partir daí, cada indicação é explicada com clareza, com os
+        cuidados, os limites e as alternativas de cada tratamento.
+      </p>
+
+      <app-whatsapp-button variant="outline" cta="sobre" label="Agendar uma consulta" />
+
+      @if (doctor.education.length) {
+        <div class="about__education">
+          <h3>Formação</h3>
+          <ul role="list">
+            @for (item of doctor.education; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <ol class="about__pillars" role="list" appReveal="children" [revealStagger]="0.12">
+      @for (p of pillars; track p.title; let i = $index) {
+        <li class="pillar">
+          <span class="pillar__num" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3 class="pillar__title">{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

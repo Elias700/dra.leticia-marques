@@ -1,0 +1,225 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.contact {
+  padding-block: var(--section-y);
+  background:
+    radial-gradient(45% 60% at 10% 20%, rgb(255 255 255 / 0.45), transparent 70%),
+    var(--color-surface);
+}
+
+.contact__grid {
+  display: grid;
+  gap: var(--space-l);
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.contact__copy {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44ch;
+}
+
+.contact__title {
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 4.5rem);
+  line-height: 1;
+}
+
+.contact__italic {
+  font-style: italic;
+  font-weight: 400; // oliva (rosé não tem contraste suficiente sobre o bege)
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-organic);
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+
+  @include mq('md') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  label,
+  legend {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-heading);
+  }
+
+  legend {
+    margin-bottom: 0.4rem;
+  }
+
+  input[type='text'],
+  input[type='tel'],
+  select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 1rem;
+    border: 1px solid rgb(97 72 61 / 0.35);
+    border-radius: var(--radius-s);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: border-color var(--dur-s);
+
+    &:focus-visible {
+      border-color: var(--color-heading);
+      outline: 2px solid var(--color-heading);
+      outline-offset: 1px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-accent-text);
+    }
+  }
+
+  input::placeholder {
+    color: rgb(97 72 61 / 0.7);
+  }
+}
+
+.field--full {
+  @include mq('md') {
+    grid-column: 1 / -1;
+  }
+}
+
+.field__error {
+  font-size: 1rem;
+  color: var(--color-accent-text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-gold-line);
+    font-weight: 400;
+    color: var(--color-heading);
+    transition:
+      background var(--dur-s),
+      color var(--dur-s);
+  }
+
+  input:checked + span {
+    background: var(--color-heading);
+    border-color: var(--color-heading);
+    color: var(--color-white);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--color-heading);
+    outline-offset: 2px;
+  }
+}
+
+.consent__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-weight: 400 !important;
+  color: var(--color-text) !important;
+
+  input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 0.2rem;
+    accent-color: var(--color-heading);
+  }
+}
+
+.consent__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font: inherit;
+}
+
+.form__footer {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.submit {
+  min-height: 54px;
+  padding: 0 1.8rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-heading);
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 1rem;
+  transition:
+    background var(--dur-s),
+    transform var(--dur-s) var(--ease-out);
+
+  &:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  &[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.form__status {
+  font-size: 1rem;
+
+  .is-ok {
+    color: var(--color-heading);
+  }
+
+  .is-error {
+    color: var(--color-accent-text);
+  }
+
+  a {
+    color: var(--color-accent-text);
+  }
+}

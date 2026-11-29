@@ -1,0 +1,69 @@
+<section id="onde-atendo" class="locations" aria-labelledby="locations-title">
+  <div class="container">
+    <div class="locations__head">
+      <h2 id="locations-title" class="locations__title" appSplitText="lines">
+        Onde <span class="accent-italic">atendo</span>
+      </h2>
+      <p class="locations__intro" appReveal>
+        Três endereços em Fortaleza para você escolher o mais perto da sua rotina. Ao agendar pelo WhatsApp, a
+        mensagem já vai com a clínica escolhida.
+      </p>
+    </div>
+
+    <ul class="locations__grid" role="list" appReveal="children" [revealStagger]="0.12">
+      @for (loc of locations; track loc.id; let i = $index) {
+        <li class="card" [class.card--surface]="i === 1">
+          <article [attr.aria-labelledby]="'loc-' + loc.id">
+            <h3 [id]="'loc-' + loc.id" class="card__district">{{ loc.district }}</h3>
+            <p class="card__clinic">{{ loc.clinic }}</p>
+
+            <address class="card__address">
+              <app-icon name="map-pin" [size]="20" />
+              <span>{{ loc.street }}<br />{{ loc.city }} – {{ loc.state }}@if (loc.zip) {, CEP {{ loc.zip }}}</span>
+            </address>
+
+            <p class="card__hours">
+              <app-icon name="clock" [size]="20" />
+              <span>{{ loc.hours || 'Dias e horários em breve. Consulte pelo WhatsApp.' }}</span>
+            </p>
+
+            <div class="card__map">
+              @if (maps()[loc.id]; as src) {
+                <iframe
+                  [src]="src"
+                  [title]="'Mapa: ' + loc.clinic + ', ' + loc.district"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              } @else {
+                <button type="button" class="card__map-btn" (click)="loadMap(loc)">
+                  <app-icon name="map" [size]="22" />
+                  <span>Ver no mapa</span>
+                </button>
+              }
+            </div>
+
+            <div class="card__actions">
+              <app-whatsapp-button
+                [context]="loc.context"
+                label="Agendar aqui"
+                [srContext]="'na ' + loc.clinic + ', ' + loc.district"
+                [cta]="loc.id"
+              />
+              <div class="card__routes">
+                <a [href]="loc.gmaps" target="_blank" rel="noopener" [attr.aria-label]="'Como chegar à ' + loc.clinic + ' pelo Google Maps (abre em nova aba)'">
+                  <app-icon name="route" [size]="18" /> Como chegar
+                </a>
+                <a [href]="loc.waze" target="_blank" rel="noopener" [attr.aria-label]="'Abrir rota para a ' + loc.clinic + ' no Waze (abre em nova aba)'">
+                  Waze
+                </a>
+              </div>
+            </div>
+
+            <p class="card__id">{{ idLine }}</p>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

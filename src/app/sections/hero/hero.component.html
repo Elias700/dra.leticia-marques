@@ -1,0 +1,56 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title" data-fab-hide>
+  <div class="hero__light" aria-hidden="true"></div>
+
+  <div class="hero__grid container">
+    <div class="hero__copy" [appParallax]="-6">
+      <p class="hero__signature" appSplitText="chars" splitTrigger="intro">
+        <span class="hero__line">Saúde da pele,</span>
+        <span class="hero__line">beleza e</span>
+        <span class="hero__line"><em class="accent-italic">naturalidade.</em></span>
+      </p>
+
+      <h1 id="hero-title" class="hero__title" appSplitText="lines" splitTrigger="intro" [splitDelay]="0.35">
+        Saúde da pele e estética médica em Fortaleza
+      </h1>
+      <p class="hero__id" appSplitText="lines" splitTrigger="intro" [splitDelay]="0.45">{{ idLine }}</p>
+
+      <div class="hero__ctas">
+        <app-whatsapp-button size="lg" cta="hero" />
+        <a class="hero__link" href="#tratamentos" (click)="go($event, 'tratamentos')">
+          Conheça os tratamentos
+          <app-icon name="arrow-down" [size]="18" />
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero__media">
+      <app-botanical class="hero__branch" variant="branch" />
+      <div class="hero__ring" aria-hidden="true"></div>
+      <div class="hero__parallax" [appParallax]="5" [parallaxMobile]="false">
+        <div
+          class="hero__photo"
+          appOrganicMask="a"
+          maskTrigger="intro"
+          [maskOriginY]="0.7"
+          appSkinGlow="intro"
+          glowX="48%"
+          glowY="30%"
+        >
+          <img
+            ngSrc="dra-retrato"
+            width="1184"
+            height="1328"
+            sizes="(min-width: 992px) 42vw, 80vw"
+            priority
+            alt="Drª. Letícia Marques, médica, sorrindo, de cabelos acobreados e blusa vinho"
+          />
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <a class="hero__scroll" href="#manifesto" (click)="go($event, 'manifesto')">
+    <span class="visually-hidden">Rolar para a próxima seção</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+</section>

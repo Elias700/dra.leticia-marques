@@ -1,0 +1,44 @@
+<section id="agendar" class="cta on-dark" aria-labelledby="cta-title" data-theme="dark" data-fab-hide>
+  <div class="cta__grid container">
+    <div class="cta__copy">
+      <h2 id="cta-title" class="cta__title" appSplitText="chars">
+        <span class="cta__line">Saúde da pele,</span>
+        <span class="cta__line">beleza e</span>
+        <span class="cta__line"><em class="cta__gold">naturalidade.</em></span>
+      </h2>
+      <app-botanical class="cta__sprig" variant="sprig" />
+      <p class="cta__text" appReveal>
+        Agende sua consulta em Fátima, Aldeota ou Dionísio Torres. Vamos conversar sobre a sua pele, com calma.
+      </p>
+
+      <div class="cta__actions" appReveal [revealDelay]="0.1">
+        @if (withSelector) {
+          <div class="cta__selector">
+            <app-location-selector heading="Escolha a clínica para agendar" headingId="cta-ls-title" />
+          </div>
+        } @else {
+          <app-whatsapp-button size="lg" cta="cta-final" label="Agendar pelo WhatsApp" />
+        }
+        @if (social.instagram) {
+          <a class="cta__insta" [href]="social.instagram" target="_blank" rel="noopener" aria-label="Instagram da Drª. Letícia Marques (abre em nova aba)">
+            <app-icon name="instagram" [size]="22" />
+            <span>{{ social.instagramHandle || 'Instagram' }}</span>
+          </a>
+        }
+      </div>
+      <p class="cta__id">{{ idLine }}</p>
+    </div>
+
+    <figure class="cta__media">
+      <div class="cta__photo" appOrganicMask="a" [maskOriginY]="0.6" appSkinGlow glowX="50%" glowY="35%">
+        <img
+          ngSrc="dra-retrato"
+          width="1184"
+          height="1328"
+          sizes="(min-width: 992px) 34vw, 80vw"
+          alt="Drª. Letícia Marques"
+        />
+      </div>
+    </figure>
+  </div>
+</section>

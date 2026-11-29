@@ -1,0 +1,112 @@
+:host {
+  display: inline-flex;
+}
+
+.wa {
+  --h: 54px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--h);
+  min-width: 44px;
+  padding: 0 1.6rem;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    box-shadow var(--dur-s) var(--ease-out),
+    color var(--dur-s) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wa__inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+// Preenchimento animado: círculo que sobe de baixo.
+.wa__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  clip-path: circle(0% at 50% 130%);
+  transition: clip-path 0.6s var(--ease-out);
+}
+
+.wa:hover .wa__fill,
+.wa:focus-visible .wa__fill {
+  clip-path: circle(150% at 50% 130%);
+}
+
+.wa:active .wa__inner {
+  transform: translateY(1px);
+}
+
+// ---------- Variantes ----------
+.wa--primary {
+  background: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: 0 1px 0 rgb(73 72 49 / 0.06);
+
+  .wa__fill {
+    background: var(--color-heading);
+  }
+
+  &:hover {
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+.wa--outline {
+  background: transparent;
+  color: var(--color-heading);
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+
+  .wa__fill {
+    background: var(--color-heading);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-white);
+  }
+}
+
+.wa--outline-light {
+  background: transparent;
+  color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+
+  .wa__fill {
+    background: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-white);
+  }
+}
+
+// ---------- Tamanhos ----------
+.wa--sm {
+  --h: 44px;
+  padding: 0 1.15rem;
+  font-size: 0.9375rem;
+}
+
+.wa--lg {
+  --h: 64px;
+  padding: 0 2.25rem;
+  font-size: 1.0625rem;
+}

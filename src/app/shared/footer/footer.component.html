@@ -1,0 +1,49 @@
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <img ngSrc="logo" width="220" height="108" sizes="220px" alt="Drª. Letícia Marques — Saúde da Pele e Estética Médica" />
+      <p class="footer__signature">{{ doctor.signature }}</p>
+      <p class="footer__id">{{ idLine }}</p>
+      <app-whatsapp-button cta="rodape" />
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Onde atendo</h2>
+      <ul role="list" class="footer__locations">
+        @for (loc of locations; track loc.id) {
+          <li>
+            <span class="footer__clinic">{{ loc.clinic }} · {{ loc.district }}</span>
+            <address>
+              {{ loc.street }}<br />{{ loc.city }} – {{ loc.state }}@if (loc.zip) {, {{ loc.zip }}}
+            </address>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Navegue</h2>
+      <ul role="list" class="footer__links">
+        @for (link of links; track link.id) {
+          <li>
+            <a [href]="'#' + link.id" (click)="go($event, link.id)">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+      @if (social.instagram) {
+        <a class="footer__social" [href]="social.instagram" target="_blank" rel="noopener" aria-label="Instagram da Drª. Letícia Marques (abre em nova aba)">
+          <app-icon name="instagram" [size]="22" />
+          <span>{{ social.instagramHandle || 'Instagram' }}</span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="footer__bottom container">
+    <p>© {{ year }} {{ doctor.name }}. Todos os direitos reservados.</p>
+    <p class="footer__note">
+      As informações deste site têm caráter informativo e não substituem a consulta médica.
+    </p>
+    <button type="button" class="footer__privacy" (click)="privacy.show($event.currentTarget)">Política de privacidade</button>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+@if (withSelector) {
+  <div class="fab-wrap" (keydown)="onKeydown($event)">
+    @if (open()) {
+      <div class="fab__panel" id="fab-panel">
+        <app-location-selector heading="Agendar em qual clínica?" headingId="fab-ls-title" (picked)="close(false)" />
+      </div>
+    }
+    <button
+      #trigger
+      type="button"
+      class="fab"
+      [attr.aria-expanded]="open()"
+      aria-controls="fab-panel"
+      aria-label="Agendar consulta pelo WhatsApp: escolher clínica"
+      data-cta="whatsapp-fab"
+      (click)="toggle()"
+    >
+      <span class="fab__label" aria-hidden="true">Agendar consulta</span>
+      <span class="fab__icon">
+        @if (open()) {
+          <app-icon name="close" [size]="24" />
+        } @else {
+          <app-icon name="whatsapp" [size]="28" />
+        }
+      </span>
+    </button>
+  </div>
+} @else {
+  <a
+    class="fab"
+    [href]="wa.default()"
+    target="_blank"
+    rel="noopener"
+    aria-label="Agendar consulta pelo WhatsApp (abre em nova aba)"
+    data-cta="whatsapp-fab"
+  >
+    <span class="fab__label" aria-hidden="true">Agendar consulta</span>
+    <span class="fab__icon"><app-icon name="whatsapp" [size]="28" /></span>
+  </a>
+}

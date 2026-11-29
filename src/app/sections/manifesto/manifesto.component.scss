@@ -1,0 +1,56 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.manifesto {
+  @include dark-texture;
+  padding-block: var(--section-y);
+  overflow: hidden;
+}
+
+.manifesto__grid {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1fr) clamp(140px, 14vw, 220px);
+  }
+}
+
+.manifesto__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 1.2rem + 3.2vw, 4.25rem);
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--color-white);
+  max-width: 24ch;
+  text-wrap: pretty;
+}
+
+// Dourado só em texto grande sobre oliva (3.4:1).
+.manifesto__gold {
+  color: var(--color-gold);
+  font-style: italic;
+}
+
+.manifesto__text {
+  margin-top: var(--space-m);
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  color: var(--color-white-muted);
+}
+
+.manifesto__branch {
+  width: 120px;
+  justify-self: end;
+  margin-top: -2rem;
+
+  @include mq('lg') {
+    width: 100%;
+    margin-top: 0;
+  }
+}

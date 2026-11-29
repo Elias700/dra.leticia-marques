@@ -1,0 +1,114 @@
+<section id="contato" class="contact" aria-labelledby="contact-title">
+  <div class="contact__grid container">
+    <div class="contact__copy">
+      <h2 id="contact-title" class="contact__title" appSplitText="lines">
+        Prefere que a gente <span class="contact__italic">fale com você?</span>
+      </h2>
+      <p appReveal>
+        Deixe seu nome e telefone e escolha a clínica. Não envie fotos nem informações de saúde por aqui: isso é
+        conversado com cuidado, na consulta.
+      </p>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal>
+      <div class="field">
+        <label for="f-name">Nome</label>
+        <input
+          id="f-name"
+          type="text"
+          formControlName="name"
+          autocomplete="name"
+          [attr.aria-invalid]="invalid('name')"
+          aria-describedby="f-name-err"
+        />
+        @if (invalid('name')) {
+          <p id="f-name-err" class="field__error">Informe seu nome.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="f-phone">Telefone (WhatsApp)</label>
+        <input
+          id="f-phone"
+          type="tel"
+          inputmode="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          placeholder="(85) 9 0000-0000"
+          [attr.aria-invalid]="invalid('phone')"
+          aria-describedby="f-phone-err"
+        />
+        @if (invalid('phone')) {
+          <p id="f-phone-err" class="field__error">Informe um telefone com DDD.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="f-area">Área de interesse</label>
+        <select id="f-area" formControlName="area">
+          <option value="">Ainda não sei</option>
+          <option value="Facial">Facial</option>
+          <option value="Corporal">Corporal</option>
+          <option value="Capilar">Capilar</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-location">Local preferido</label>
+        <select id="f-location" formControlName="location">
+          <option value="">Sem preferência</option>
+          @for (loc of locations; track loc.id) {
+            <option [value]="loc.id">{{ loc.district }} · {{ loc.clinic }}</option>
+          }
+        </select>
+      </div>
+
+      <fieldset class="field field--full">
+        <legend>Melhor período para contato</legend>
+        <div class="chips">
+          @for (p of ['Manhã', 'Tarde', 'Noite']; track p) {
+            <label class="chip">
+              <input type="radio" formControlName="period" [value]="p" />
+              <span>{{ p }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="field field--full consent">
+        <label class="consent__label">
+          <input type="checkbox" formControlName="consent" [attr.aria-invalid]="invalid('consent')" aria-describedby="f-consent-err" />
+          <span>
+            Autorizo o uso dos meus dados para retorno do contato e agendamento, conforme a
+            <button type="button" class="consent__link" (click)="privacy.show($event.currentTarget)">política de privacidade</button>.
+          </span>
+        </label>
+        @if (invalid('consent')) {
+          <p id="f-consent-err" class="field__error">É preciso autorizar para enviarmos o contato.</p>
+        }
+      </div>
+
+      <div class="form__footer field--full">
+        <button type="submit" class="submit" [disabled]="status() === 'sending'">
+          {{ status() === 'sending' ? 'Enviando…' : 'Pedir contato' }}
+        </button>
+        <div class="form__status" role="status" aria-live="polite">
+          @switch (status()) {
+            @case ('sent') {
+              <p class="is-ok">Recebemos seu contato. Em breve falaremos com você.</p>
+            }
+            @case ('whatsapp') {
+              <p class="is-ok">
+                Abrimos o WhatsApp com a sua mensagem pronta. Se não abriu,
+                <a [href]="whatsappUrl()" target="_blank" rel="noopener">toque aqui para enviar</a>.
+              </p>
+            }
+            @case ('error') {
+              <p class="is-error">Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.</p>
+            }
+          }
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

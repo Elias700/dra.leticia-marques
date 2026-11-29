@@ -1,0 +1,64 @@
+<section id="tratamentos" class="treatments" aria-labelledby="treatments-title">
+  <div class="container">
+    <h2 id="treatments-title" class="treatments__title" appSplitText="lines">
+      Tratamentos em <span class="accent-italic">destaque</span>
+    </h2>
+
+    <div class="showcase">
+      <!-- Visual que troca conforme o item ativo (desktop) -->
+      <div class="showcase__stage" aria-hidden="true">
+        <div class="showcase__orb" appOrganicMask="c" [maskOriginY]="0.5">
+          @for (t of featured; track t.id; let i = $index) {
+            <div class="showcase__art" [class.is-active]="active() === i">
+              <app-botanical [variant]="t.art" />
+            </div>
+          }
+        </div>
+        <span class="showcase__num">{{ pad(active() + 1) }}</span>
+      </div>
+
+      <ol class="showcase__list" role="list" appReveal="children">
+        @for (t of featured; track t.id; let i = $index) {
+          <li class="item" [class.is-active]="active() === i" (mouseenter)="active.set(i)" (focusin)="active.set(i)">
+            <article [attr.aria-labelledby]="t.id + '-name'">
+              <div class="item__head">
+                <span class="item__num" aria-hidden="true">{{ pad(i + 1) }}</span>
+                <h3 [id]="t.id + '-name'" class="item__name">{{ t.name }}</h3>
+              </div>
+              <div class="item__mobile-art" aria-hidden="true">
+                <app-botanical [variant]="t.art" />
+              </div>
+              <!-- TODO: revisão da Drª. -->
+              <p class="item__text">{{ t.summary }} <strong>{{ note }}</strong></p>
+            </article>
+          </li>
+        }
+        <li class="item item--cta">
+          <app-whatsapp-button [context]="facialContext" variant="outline" cta="tratamentos" srContext="para tratamentos faciais" />
+        </li>
+      </ol>
+    </div>
+
+    @if (hair) {
+      <article class="hair" aria-labelledby="hair-title">
+        <div class="hair__art" aria-hidden="true">
+          <app-botanical variant="strand" draw="scrub" />
+        </div>
+        <div class="hair__copy" appReveal="children">
+          <h3 id="hair-title" class="hair__title">
+            {{ hair.name }}: <span class="hair__italic">couro cabeludo e fios em primeiro lugar</span>
+          </h3>
+          <!-- TODO: revisão da Drª. -->
+          <p>{{ hair.summary }}</p>
+          <ul role="list" class="hair__steps" aria-label="Como é o cuidado capilar">
+            <li><span aria-hidden="true">01</span> Escuta e histórico de saúde</li>
+            <li><span aria-hidden="true">02</span> Avaliação do couro cabeludo e dos fios</li>
+            <li><span aria-hidden="true">03</span> Plano individual e acompanhamento</li>
+          </ul>
+          <p class="hair__note">{{ note }}</p>
+          <app-whatsapp-button [context]="hairContext" cta="capilar-destaque" srContext="para tratamento capilar" />
+        </div>
+      </article>
+    }
+  </div>
+</section>

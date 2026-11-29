@@ -1,0 +1,225 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.treatments {
+  padding-block: var(--section-y);
+  background: var(--color-white);
+}
+
+.treatments__title {
+  font-size: var(--fs-h2);
+  line-height: 0.98;
+  max-width: 12ch;
+  margin-bottom: var(--space-l);
+}
+
+// ---------- Lista interativa ----------
+.showcase {
+  display: grid;
+  gap: var(--space-l);
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.showcase__stage {
+  display: none;
+
+  @include mq('lg') {
+    position: sticky;
+    top: calc(var(--header-h) + 3rem);
+    display: grid;
+    place-items: center;
+  }
+}
+
+.showcase__orb {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(60% 60% at 50% 42%, #fff, rgb(242 230 216 / 0.9) 55%, rgb(213 189 165 / 0.75));
+}
+
+.showcase__art {
+  position: absolute;
+  inset: 18%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.92) rotate(-4deg);
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    transform var(--dur-l) var(--ease-out);
+
+  &.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  app-botanical {
+    width: 100%;
+  }
+}
+
+.showcase__num {
+  position: absolute;
+  right: 6%;
+  bottom: 2%;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 7vw, 7rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-gold);
+}
+
+.showcase__list {
+  display: grid;
+}
+
+.item {
+  border-top: 1px solid var(--color-gold-line);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.item__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.item__num {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+  min-width: 2ch;
+}
+
+.item__name {
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  transition:
+    color var(--dur-m) var(--ease-out),
+    transform var(--dur-m) var(--ease-out);
+}
+
+@include mq('lg') {
+  .item:not(.item--cta) .item__name {
+    color: rgb(73 72 49 / 0.72); // ≈ 4.2:1 sobre branco (texto grande)
+  }
+
+  .item.is-active .item__name {
+    color: var(--color-heading);
+    transform: translateX(0.5rem);
+  }
+}
+
+.item__text {
+  margin-top: 1rem;
+  max-width: 52ch;
+  padding-left: calc(2ch + 1.25rem);
+
+  strong {
+    font-weight: 500;
+    color: var(--color-heading);
+  }
+}
+
+.item__mobile-art {
+  width: 140px;
+  margin: 1rem 0 0 calc(2ch + 1.25rem);
+
+  @include mq('lg') {
+    display: none;
+  }
+}
+
+.item--cta {
+  padding-left: calc(2ch + 1.25rem);
+}
+
+// ---------- Destaque capilar (bege, conteúdo forte) ----------
+.hair {
+  position: relative;
+  display: grid;
+  gap: var(--space-l);
+  margin-top: var(--space-xl);
+  padding: clamp(2rem, 5vw, 5rem);
+  border-radius: var(--radius-organic);
+  background:
+    radial-gradient(50% 70% at 15% 30%, rgb(255 255 255 / 0.5), transparent 70%),
+    var(--color-surface);
+  overflow: hidden;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+  }
+}
+
+.hair__art {
+  width: min(220px, 50%);
+  justify-self: center;
+  color: var(--color-heading);
+
+  @include mq('lg') {
+    width: min(100%, 300px);
+  }
+
+  ::ng-deep .botanical {
+    color: var(--color-heading); // linhas em oliva sobre bege (dourado some no bege)
+  }
+}
+
+.hair__copy {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 60ch;
+}
+
+.hair__title {
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+}
+
+.hair__italic {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hair__steps {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+
+  li {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgb(73 72 49 / 0.2);
+    color: var(--color-heading);
+    font-weight: 500;
+
+    span {
+      font-weight: 400;
+      color: var(--color-text);
+      min-width: 2ch;
+    }
+  }
+}
+
+.hair__note {
+  font-weight: 500;
+  color: var(--color-heading);
+}

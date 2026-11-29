@@ -1,0 +1,74 @@
+// Design tokens — Drª. Letícia Marques
+// Paleta definida pelo cliente (AGENTS.md §5). Não alterar os 7 valores.
+
+:root {
+  // ---------- Paleta ----------
+  --color-bg: #F2E6D8;       // off-white quente: fundo principal
+  --color-surface: #D5BDA5;  // bege: cards e faixas com foto/conteúdo forte
+  --color-accent: #985B58;   // rosé queimado: botões e itálicos grandes
+  --color-heading: #494831;  // verde-oliva escuro: títulos e seções escuras
+  --color-gold: #B49A61;     // dourado: ícones, bordas, linhas (nunca texto sobre claro)
+  --color-text: #61483D;     // marrom terroso: texto
+  --color-white: #FFFFFF;    // respiro e texto sobre oliva
+
+  // Rosé escurecido SOMENTE para links/textos pequenos sobre off-white ou branco
+  // (5.3:1 no off-white, 6.5:1 no branco). Não usar sobre o bege (3.6:1).
+  --color-accent-text: #874E4B;
+
+  // Derivados (transparências da própria paleta)
+  --color-gold-line: rgb(180 154 97 / 0.55);
+  --color-gold-soft: rgb(180 154 97 / 0.22);
+  --color-white-muted: rgb(255 255 255 / 0.86); // texto secundário sobre oliva (≥ 7:1)
+  --color-text-on-dark-dim: rgb(255 255 255 / 0.34); // só para o estado "apagado" do highlight
+  --shadow-soft: 0 18px 40px -28px rgb(73 72 49 / 0.55);
+  --shadow-fab: 0 8px 18px -8px rgb(73 72 49 / 0.55);
+
+  // ---------- Tipografia ----------
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Jost Variable', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-small: 1rem; // mínimo de 16px para texto
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-h3: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --fs-h2: clamp(2.5rem, 1.8rem + 3.4vw, 5rem);
+  --fs-display: clamp(3rem, 1.6rem + 6vw, 7rem);
+  --fs-giant: clamp(4rem, 1rem + 12vw, 13rem);
+
+  --lh-tight: 0.95;
+  --lh-heading: 1.05;
+  --lh-body: 1.65;
+
+  // ---------- Espaços ----------
+  --gutter: clamp(1rem, 0.5rem + 3vw, 3.5rem);
+  --section-y: clamp(5rem, 3rem + 8vw, 11rem);
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  --space-l: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --space-xl: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --container: 1440px;
+  --header-h: 76px;
+
+  // ---------- Forma ----------
+  --radius-s: 12px;
+  --radius-m: 24px;
+  --radius-pill: 999px;
+  --radius-organic: 28px 28px 140px 28px;
+
+  // ---------- Movimento (espelham as curvas do clone) ----------
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-s: 0.35s;
+  --dur-m: 0.6s;
+  --dur-l: 0.8s;
+
+  // ---------- Camadas ----------
+  --z-header: 50;
+  --z-fab: 60;
+  --z-menu: 70;
+  --z-dialog: 80;
+  --z-intro: 100;
+}

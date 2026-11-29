@@ -1,0 +1,62 @@
+<header class="header" (keydown)="menuOpen() && trapFocus($event)">
+  <div class="header__bar">
+    <a class="header__logo" href="#inicio" aria-label="Drª. Letícia Marques, início" (click)="go($event, 'inicio')">
+      <img ngSrc="logo" width="104" height="51" sizes="104px" alt="" loading="eager" />
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li>
+            <a class="header__link" [href]="'#' + link.id" (click)="go($event, link.id)">
+              <span class="header__link-text" [attr.data-text]="link.label">{{ link.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <app-whatsapp-button class="header__cta" size="sm" cta="header" />
+      <button
+        #toggle
+        type="button"
+        class="header__toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="menu-mobile"
+        (click)="toggleMenu()"
+      >
+        <span class="visually-hidden">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="26" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    #menu
+    id="menu-mobile"
+    class="menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    [attr.aria-hidden]="!menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+  >
+    <nav aria-label="Menu principal (celular)">
+      <ol class="menu__list" role="list">
+        @for (link of links; track link.id; let i = $index) {
+          <li class="menu__item" [style.--i]="i">
+            <a [href]="'#' + link.id" (click)="go($event, link.id)">
+              <span class="menu__num" aria-hidden="true">0{{ i + 1 }}</span>
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ol>
+    </nav>
+    <div class="menu__footer">
+      <app-whatsapp-button size="lg" cta="menu" />
+      <p class="menu__id">{{ idLine }}</p>
+    </div>
+  </div>
+</header>

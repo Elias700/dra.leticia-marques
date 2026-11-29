@@ -1,0 +1,276 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.areas {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.areas__track {
+  display: flex;
+  flex-direction: column;
+
+  // Linha horizontal só quando o scroll horizontal está ativo (JS + desktop + sem movimento reduzido).
+  .is-horizontal & {
+    flex-direction: row;
+    width: max-content;
+    will-change: transform;
+  }
+}
+
+// ---------- HUD "01 / 03" + linha dourada (só desktop) ----------
+.areas__hud {
+  display: none;
+
+  .is-horizontal & {
+    position: absolute;
+    z-index: 5;
+    left: var(--gutter);
+    bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.9);
+    color: var(--color-heading);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 20px -14px rgb(73 72 49 / 0.6);
+  }
+}
+
+.areas__total {
+  color: var(--color-text);
+}
+
+.areas__bar {
+  position: relative;
+  width: clamp(120px, 14vw, 220px);
+  height: 1px;
+  background: var(--color-gold-soft);
+}
+
+.areas__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  transform-origin: left;
+  transform: scaleX(var(--h-progress, 0));
+}
+
+// ---------- Painel ----------
+.panel {
+  position: relative;
+  display: flex;
+  padding-block: var(--section-y);
+
+  @include mq('lg') {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .is-horizontal & {
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    padding-block: calc(var(--header-h) + 2rem) 5.5rem;
+  }
+}
+
+.panel--facial {
+  background:
+    radial-gradient(45% 55% at 72% 45%, rgb(180 154 97 / 0.22), transparent 70%),
+    var(--color-bg);
+}
+
+.panel--corporal {
+  background:
+    radial-gradient(45% 55% at 70% 45%, rgb(255 255 255 / 0.45), transparent 70%),
+    var(--color-surface);
+}
+
+.panel--capilar {
+  @include dark-texture;
+}
+
+.panel__inner {
+  @include container;
+  display: grid;
+  gap: var(--space-m);
+  align-content: center;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 5vw, 6rem);
+    row-gap: 1.5rem;
+    height: 100%;
+  }
+}
+
+.panel__head {
+  position: relative;
+  z-index: 2;
+
+  @include mq('lg') {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+}
+
+.panel__index {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-heading);
+  margin-bottom: 0.25rem;
+
+  &::after {
+    content: '';
+    display: inline-block;
+    width: 56px;
+    height: 1px;
+    margin-left: 0.75rem;
+    vertical-align: middle;
+    background: var(--color-gold);
+  }
+}
+
+.panel__name {
+  font-size: clamp(4rem, 2rem + 10vw, 11.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  perspective: 800px;
+}
+
+.panel__tagline {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem); // ≥ 24px: rosé permitido sobre off-white
+  line-height: 1.15;
+  color: var(--color-accent);
+  max-width: 22ch;
+}
+
+.panel__visual {
+  position: relative;
+
+  @include mq('lg') {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 56vh);
+  }
+}
+
+.panel__photo {
+  aspect-ratio: 860 / 900;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.panel__art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 11%;
+
+  ::ng-deep .botanical {
+    stroke-width: 1.6;
+  }
+  background: radial-gradient(60% 60% at 50% 45%, rgb(255 255 255 / 0.85), rgb(242 230 216 / 0.5) 60%, rgb(242 230 216 / 0.1));
+
+  app-botanical {
+    width: 100%;
+    color: var(--color-gold);
+  }
+}
+
+.panel__body {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 46ch;
+
+  @include mq('lg') {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+}
+
+.panel__desc {
+  font-size: var(--fs-body);
+}
+
+.panel__list {
+  display: grid;
+  gap: 0.5rem;
+
+  li {
+    position: relative;
+    padding-left: 1.75rem;
+    font-weight: 500;
+    color: var(--color-heading);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.8em;
+      width: 1rem;
+      height: 1px;
+      background: var(--color-gold);
+    }
+  }
+}
+
+// ---------- Variações de cor por painel (contraste) ----------
+.panel--corporal {
+  .panel__tagline {
+    color: var(--color-heading); // rosé sobre bege não atinge 3:1
+  }
+
+  .panel__art {
+    background: radial-gradient(60% 60% at 50% 45%, rgb(255 255 255 / 0.7), rgb(242 230 216 / 0.45) 60%, rgb(242 230 216 / 0));
+
+    ::ng-deep .botanical {
+      color: var(--color-heading); // linhas em oliva: o dourado some sobre o bege
+    }
+  }
+}
+
+.panel--capilar {
+  .panel__name,
+  .panel__index,
+  .panel__list li {
+    color: var(--color-white);
+  }
+
+  .panel__tagline {
+    color: var(--color-gold); // texto grande sobre oliva (3.4:1)
+  }
+
+  .panel__desc {
+    color: var(--color-white-muted);
+  }
+
+  .panel__art {
+    background: radial-gradient(60% 60% at 50% 45%, rgb(180 154 97 / 0.28), rgb(73 72 49 / 0) 70%);
+  }
+}

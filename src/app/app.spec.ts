@@ -1,23 +1,19 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { WhatsappService } from './core/contact/whatsapp.service';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+describe('WhatsappService', () => {
+  beforeEach(() => TestBed.configureTestingModule({}));
+
+  it('gera link sem número com a mensagem codificada', () => {
+    const wa = TestBed.inject(WhatsappService);
+    const url = wa.link({ kind: 'message', key: 'default' });
+    expect(url.startsWith('https://wa.me/?text=')).toBe(true);
+    expect(decodeURIComponent(url.split('text=')[1])).toContain('Vim pelo site');
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, dra.leticia-marques');
+  it('usa clínica e bairro na mensagem por local', () => {
+    const wa = TestBed.inject(WhatsappService);
+    const text = decodeURIComponent(wa.forLocation('aldeota').split('text=')[1]);
+    expect(text).toContain('Clínica Posturale (Aldeota)');
   });
 });

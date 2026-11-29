@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Material de referência local (não versionar)
+/src/clone
+.vercel
