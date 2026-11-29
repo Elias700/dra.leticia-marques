@@ -1,0 +1,4 @@
+src/clone
+node_modules
+dist
+.angular
