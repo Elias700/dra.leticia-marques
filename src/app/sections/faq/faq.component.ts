@@ -117,12 +117,36 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
       &::-webkit-details-marker {
         display: none;
       }
-      &:hover span {
-        text-decoration: underline;
-        text-decoration-color: var(--color-gold);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.25em;
+      > span {
+        transition: transform var(--dur-s) var(--ease-out), color var(--dur-s);
       }
+    }
+    /* Hover: painel suave na cor de fundo, texto avança levemente e o ícone ganha preenchimento oliva. */
+    .qa__q {
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      border-radius: var(--radius-s);
+      transition: background var(--dur-s) var(--ease-out);
+      &:focus-visible {
+        outline: 2px solid var(--color-heading);
+        outline-offset: 2px;
+      }
+    }
+    @media (hover: hover) {
+      .qa__q:hover {
+        background: var(--color-bg);
+        > span {
+          transform: translateX(0.35rem);
+        }
+        .qa__icon {
+          background: var(--color-heading);
+          border-color: var(--color-heading);
+          color: var(--color-white);
+        }
+      }
+    }
+    .qa[open] .qa__q > span {
+      color: var(--color-accent-text);
     }
     .qa__icon {
       flex: none;
@@ -135,7 +159,9 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
       color: var(--color-heading);
       transition:
         transform var(--dur-m) var(--ease-out),
-        background var(--dur-s);
+        background var(--dur-s),
+        border-color var(--dur-s),
+        color var(--dur-s);
       ::ng-deep svg {
         width: 22px;
         height: 22px;

@@ -45,22 +45,12 @@
 
       <div class="field">
         <label for="f-area">Área de interesse</label>
-        <select id="f-area" formControlName="area">
-          <option value="">Ainda não sei</option>
-          <option value="Facial">Facial</option>
-          <option value="Corporal">Corporal</option>
-          <option value="Capilar">Capilar</option>
-        </select>
+        <app-select inputId="f-area" formControlName="area" [options]="areaOptions" />
       </div>
 
       <div class="field">
         <label for="f-location">Local preferido</label>
-        <select id="f-location" formControlName="location">
-          <option value="">Sem preferência</option>
-          @for (loc of locations; track loc.id) {
-            <option [value]="loc.id">{{ loc.district }} · {{ loc.clinic }}</option>
-          }
-        </select>
+        <app-select inputId="f-location" formControlName="location" [options]="locationOptions" />
       </div>
 
       <fieldset class="field field--full">

@@ -4,6 +4,7 @@ import { RevealDirective, SplitTextDirective } from '../../core/animations';
 import { ContactService } from '../../core/contact/contact.service';
 import { LOCATIONS } from '../../core/data/locations';
 import { PrivacyService } from '../../shared/privacy/privacy.service';
+import { SelectComponent, SelectOption } from '../../shared/select/select.component';
 
 type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error';
 
@@ -13,7 +14,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error';
  */
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, RevealDirective, SplitTextDirective],
+  imports: [ReactiveFormsModule, RevealDirective, SplitTextDirective, SelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
@@ -21,7 +22,16 @@ type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error';
 export class ContactComponent {
   private readonly contact = inject(ContactService);
   protected readonly privacy = inject(PrivacyService);
-  protected readonly locations = LOCATIONS;
+  protected readonly areaOptions: readonly SelectOption[] = [
+    { value: '', label: 'Ainda não sei', hint: 'A Drª. orienta na consulta' },
+    { value: 'Facial', label: 'Facial' },
+    { value: 'Corporal', label: 'Corporal' },
+    { value: 'Capilar', label: 'Capilar' },
+  ];
+  protected readonly locationOptions: readonly SelectOption[] = [
+    { value: '', label: 'Sem preferência' },
+    ...LOCATIONS.map((l) => ({ value: l.id, label: l.district, hint: l.clinic })),
+  ];
   protected readonly status = signal<Status>('idle');
   protected readonly whatsappUrl = signal('');
   protected readonly submitted = signal(false);
