@@ -9,6 +9,7 @@ const AVAILABLE: Record<string, readonly number[]> = {
   'dra-retrato': [480, 768, 1080, 1440],
   'dra-rosto': [480, 768, 1080, 1440],
   'dra-consulta': [480, 768, 1080, 1440],
+  'dra-peeling': [480, 768, 1080, 1440],
   logo: [240, 480, 960],
   'logo-simbolo': [240, 480],
 };

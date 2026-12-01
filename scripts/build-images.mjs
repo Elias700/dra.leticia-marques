@@ -37,6 +37,8 @@ const JOBS = [
   { name: 'dra-rosto', src: SOURCES.borgonha, extract: { left: 170, top: 40, width: 860, height: 900 } },
   // Topo da foto de clínica: apenas rosto + gola do jaleco (sem pincel, luvas ou paciente).
   { name: 'dra-consulta', src: SOURCES.peeling, extract: { left: 0, top: 0, width: 1142, height: 760 } },
+  // Sobre: foto de clínica inteira (aprovada pelo usuário em 2026-12-01).
+  { name: 'dra-peeling', src: SOURCES.peeling },
   // Logo completa e símbolo.
   { name: 'logo', src: SOURCES.logo, widths: [240, 480, 960], trim: true },
   { name: 'logo-simbolo', src: SOURCES.logo, widths: [240, 480], extract: { left: 430, top: 0, width: 840, height: 580 }, trim: true },
